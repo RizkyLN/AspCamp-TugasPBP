@@ -1,33 +1,27 @@
-# AspCamp — Sistem Aspirasi & Suara Kampus
+# AspCamp — Sistem Aspirasi & Suara
 
-Aplikasi web berbasis Laravel untuk pengelolaan aspirasi mahasiswa, pelaporan anonim menggunakan kode kelola, serta tindak lanjut keputusan oleh pengelola.
+Aplikasi web berbasis Laravel untuk mengumpulkan aspirasi, keluhan, dan pengalaman dari anggota komunitas, lengkap dengan pelaporan anonim dan tindak lanjut oleh pengelola.
 
-## Tim Pengembang
+## Fitur Utama
 
-| No | Nama Lengkap | NIM | Username GitHub | Peran / Fokus Modul |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Rizky Lainin Nafis | 241240001524 | @RizkyLN | Arsitektur Dasar, Autentikasi, Database & Fitur Suara Utama |
-| 2 | *(Diisi Anggota 2)* | *(NIM)* | *(Username)* | Modul Pengelola Suara & Tindak Lanjut Keputusan |
-| 3 | *(Diisi Anggota 3)* | *(NIM)* | *(Username)* | Modul Edit Aspirasi Anonim & Refactoring Form |
+- Kirim aspirasi dengan kategori, lampiran (maks. 3 file), dan nomor pelacakan
+- Mode anonim dengan kode kelola 8 karakter — suara bisa dicek, diubah, dibatalkan, atau diajukan hapus tanpa perlu login
+- Pengguna bisa memperbaiki suara yang ditolak, otomatis diajukan ulang
+- Dashboard pengelola: filter berdasarkan status, jenis, dan kategori, putuskan suara, tanggapi permintaan hapus, dan lihat riwayat tindak lanjut
+- Autentikasi dan hak akses berbasis peran (pengguna & pengelola)
 
-## Log Kontribusi & Pembaruan Fitur
+## Teknologi
 
-### 1. Rizky Lainin Nafis (@RizkyLN) — *Initial Release*
-- Membangun struktur dasar aplikasi Laravel (`TugasPBP`) dan skema migrasi database (`users`, `suara`, `kategori`, `suara_lampiran`, `suara_riwayat`).
-- Mengimplementasikan sistem autentikasi (`AuthController`), middleware hak akses (`CheckRole`), dan manajemen profil pengguna (`ProfilController`).
-- Membuat fitur pengiriman dan pengelolaan suara pengguna (`SuaraController`) serta pengiriman aspirasi anonim (`AnonimController`).
+Laravel, Blade, MySQL
 
-### 2. [Nama Anggota 2] — *Pembaruan Modul Pengelola*
-*(Akan diisi oleh Anggota 2 saat commit)*
+## Cara Menjalankan di Lokal
 
-### 3. [Nama Anggota 3] — *Pembaruan Modul Anonim & Komponen Form*
-*(Akan diisi oleh Anggota 3 saat commit)*
-
----
-
-## Cara Menjalankan Proyek di Lokal
-
-1. Clone repository ini:
-   ```bash
-   git clone [https://github.com/RizkyLN/AspCamp-TugasPBP.git](https://github.com/RizkyLN/AspCamp-TugasPBP.git)
-   cd AspCamp-TugasPBP
+```bash
+git clone https://github.com/RizkyLN/AspCamp-TugasPBP.git
+cd AspCamp-TugasPBP
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```

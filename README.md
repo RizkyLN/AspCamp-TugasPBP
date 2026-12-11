@@ -17,8 +17,8 @@ Laravel, Blade, MySQL
 ## Cara Menjalankan di Lokal
 
 ```bash
-git clone https://github.com/RizkyLN/AspCamp-TugasPBP.git
-cd AspCamp-TugasPBP
+git clone https://github.com/RizkyLN/AspCamp.git
+cd AspCamp
 composer install
 cp .env.example .env
 php artisan key:generate
